@@ -13,6 +13,7 @@ using Bitunix.Net.Interfaces.Clients;
 using Bitunix.Net.Objects.Options;
 using Bitunix.Net.SymbolOrderBooks;
 using CryptoExchange.Net.SharedApis;
+using CryptoExchange.Net.OrderBook.V2.Interfaces;
 
 namespace Microsoft.Extensions.DependencyInjection
 {
@@ -76,6 +77,7 @@ namespace Microsoft.Extensions.DependencyInjection
             services.Add(new ServiceDescriptor(typeof(IBitunixSocketClient), x => { return new BitunixSocketClient(x.GetRequiredService<IOptions<BitunixSocketOptions>>(), x.GetRequiredService<ILoggerFactory>()); }, socketClientLifeTime ?? ServiceLifetime.Singleton));
 
             services.AddTransient<IBitunixOrderBookFactory, BitunixOrderBookFactory>();
+            services.AddTransient<IClientOrderBookFactory, BitunixClientOrderBookFactory>();
             services.AddTransient<ITrackerFactory, BitunixTrackerFactory>();
             services.AddTransient<IBitunixTrackerFactory, BitunixTrackerFactory>();
             services.AddSingleton<IBitunixUserClientProvider, BitunixUserClientProvider>(x =>

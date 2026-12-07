@@ -11,7 +11,7 @@ namespace Bitunix.Net.Clients.FuturesApi
     {
         #region Subscribe Order Book
 
-        public SubscribeOrderBookOptions SubscribeOrderBookOptions { get; } = new SubscribeOrderBookOptions(_exchangeName, false, [1, 5, 15, 5000]);
+        public SubscribeOrderBookOptions SubscribeOrderBookOptions { get; } = new SubscribeOrderBookOptions(_exchangeName, false, [1, 5, 15], false);
         public async Task<WebSocketResult<UpdateSubscription>> SubscribeToOrderBookUpdatesAsync(SubscribeOrderBookRequest request, Action<DataEvent<SharedOrderBook>> handler, CancellationToken ct)
         {
             var validationError = SubscribeOrderBookOptions.ValidateRequest(request, this);
@@ -21,7 +21,7 @@ namespace Bitunix.Net.Clients.FuturesApi
             var symbol = request.Symbol!.GetSymbol(FormatSymbol);
             var result = await _api.SubscribeToOrderBookUpdatesAsync(
                 symbol,
-                request.Limit == 5000 ? null : request.Limit,
+                request.Limit ?? 15,
                 update => handler(update.ToType(
                     new SharedOrderBook(
                         SharedQuantityType.BaseAsset,
