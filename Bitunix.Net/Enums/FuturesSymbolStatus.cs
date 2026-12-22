@@ -30,4 +30,9 @@ public enum FuturesSymbolStatus
     /// </summary>
     [Map("STOP")]
     Stopped,
+    /// <summary>
+    /// ["<c>PRE</c>"] Pre trading
+    /// </summary>
+    [Map("PRE")]
+    Pre,
 }
