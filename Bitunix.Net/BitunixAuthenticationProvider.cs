@@ -8,6 +8,7 @@ using CryptoExchange.Net.Interfaces;
 using CryptoExchange.Net.Objects;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text.Json;
 
@@ -60,6 +61,12 @@ namespace Bitunix.Net
             requestConfig.Headers.Add("sign", sign);
         }
 
+#if NET8_0_OR_GREATER
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2026",
+            Justification = "Referenced type is include in the json serializer context")]
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL3050",
+            Justification = "Referenced type is include in the json serializer context")]
+#endif
         public void AddAuth(SocketApiClient apiClient, BitunixSocketRequest request)
         {
             var nonce = ExchangeHelpers.RandomString(4);
